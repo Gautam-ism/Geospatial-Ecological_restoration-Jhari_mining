@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this software or methodology, please cite it as below."
+type: software
+title: "Multi-Temporal and Spatial Autocorrelation-Based Assessment of Mining-Induced Ecological Degradation Using a Restoration Priority Index"
+abstract: >
+  A complete reproducible pipeline for satellite-based monitoring of mining-induced
+  ecological degradation in the Jharia Coalfield, India. Integrates multi-temporal
+  Sentinel-2, Landsat-8/9, and VIIRS data to compute a Restoration Priority Index (RPI)
+  validated by ROC-AUC and spatial autocorrelation analysis.
+authors:
+  - family-names: Gautam
+    given-names: Gaurav Kumar
+    email: gaukrgau@gmail.com
+    affiliation: "Department of Mining Engineering, IIT (ISM) Dhanbad"
+    orcid: ""
+  - family-names: Das
+    given-names: Manas
+    affiliation: "Department of Mining Engineering, IIT (ISM) Dhanbad"
+  - family-names: Kumar
+    given-names: Dheeraj
+    affiliation: "Department of Mining Engineering, IIT (ISM) Dhanbad"
+repository-code: "https://github.com/Gautam-ism/Geospatial-Ecological_restoration-Jhari_mining"
+url: "https://github.com/Gautam-ism/Geospatial-Ecological_restoration-Jhari_mining"
+license: MIT
+date-released: "2026-04-21"
+keywords:
+  - remote sensing
+  - Google Earth Engine
+  - Jharia Coalfield
+  - mining disturbance
+  - ecological restoration
+  - Restoration Priority Index
+  - spatial autocorrelation
+  - Moran's I
+  - Getis-Ord
+  - Sentinel-2
+  - Landsat
+  - Python
+  - Jharkhand
+  - coal mining
+preferred-citation:
+  type: article
+  title: "Multi-Temporal and Spatial Autocorrelation-Based Assessment of Mining-Induced Ecological Degradation Using a Restoration Priority Index"
+  authors:
+    - family-names: Gautam
+      given-names: Gaurav Kumar
+    - family-names: Das
+      given-names: Manas
+    - family-names: Kumar
+      given-names: Dheeraj
+  journal: "Ecological Indicators"
+  publisher: "Elsevier"
+  year: 2026
+  notes: "Under review"

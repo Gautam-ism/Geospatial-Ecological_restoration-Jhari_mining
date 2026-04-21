@@ -1,0 +1,76 @@
+name: Validate Notebooks
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'notebooks/**/*.ipynb'
+      - 'requirements.txt'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'notebooks/**/*.ipynb'
+
+jobs:
+  lint-notebooks:
+    name: Lint & Validate Notebooks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install linting tools
+        run: |
+          pip install nbformat nbconvert
+
+      - name: Check notebook JSON validity
+        run: |
+          echo "Checking all notebooks for valid JSON structure..."
+          python - <<'EOF'
+          import os, json, sys
+          errors = []
+          for root, dirs, files in os.walk("notebooks"):
+              for f in files:
+                  if f.endswith(".ipynb"):
+                      path = os.path.join(root, f)
+                      try:
+                          with open(path) as fh:
+                              nb = json.load(fh)
+                          print(f"  ✅ {path}")
+                      except Exception as e:
+                          errors.append(f"  ❌ {path}: {e}")
+          if errors:
+              print("\nErrors found:")
+              for e in errors:
+                  print(e)
+              sys.exit(1)
+          else:
+              print(f"\n✅ All notebooks are valid JSON.")
+          EOF
+
+      - name: Check notebook format version
+        run: |
+          python - <<'EOF'
+          import os, json, sys
+          errors = []
+          for root, dirs, files in os.walk("notebooks"):
+              for f in files:
+                  if f.endswith(".ipynb"):
+                      path = os.path.join(root, f)
+                      with open(path) as fh:
+                          nb = json.load(fh)
+                      nbformat = nb.get("nbformat", 0)
+                      if nbformat < 4:
+                          errors.append(f"  ⚠️  {path}: old nbformat {nbformat} (expected 4+)")
+          if errors:
+              for e in errors:
+                  print(e)
+          else:
+              print("✅ All notebooks are nbformat 4+")
+          EOF
